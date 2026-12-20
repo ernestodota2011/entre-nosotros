@@ -1,0 +1,37 @@
+name: ✨ Proponer una mejora
+description: Sugiere una función o una mejora de experiencia.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema o necesidad
+      description: ¿Qué problema quieres resolver y para quién?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+      description: Describe cómo te gustaría que funcionara.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Área principal
+      options:
+        - Experiencia web
+        - Apps de escritorio
+        - Android
+        - iOS
+        - Servidor / API
+        - Documentación
+        - Otra
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas (opcional)

@@ -1,0 +1,60 @@
+name: 🐛 Reportar un problema
+description: Informa un error reproducible en la web, el servidor o una app.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar. No incluyas enlaces privados, tokens, capturas con datos reales ni credenciales.
+        Para vulnerabilidades usa Security → Report a vulnerability.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Plataforma
+      options:
+        - Web (navegador)
+        - Servidor / API
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iOS
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: "1. Crear un evento...\n2. Unirse con...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado actual y errores
+      description: Copia solo mensajes de error; no incluyas tokens ni enlaces privados completos.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: Usé un servidor de prueba y datos ficticios.
+          required: true
+        - label: No incluí secretos, tokens ni enlaces privados reales.
+          required: true
