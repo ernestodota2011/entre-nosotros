@@ -1,0 +1,16 @@
+{
+  "name": "@entre-nosotros/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:web": "bun run --cwd ../web dev",
+    "build:web": "bun run --cwd ../web build",
+    "build": "tauri build",
+    "typecheck": "bun run --cwd ../web typecheck"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

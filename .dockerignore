@@ -1,0 +1,16 @@
+node_modules
+.git
+.github
+data
+**/data
+dist
+**/dist
+apps/desktop/src-tauri/target
+apps/desktop/src-tauri/gen
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example
+*.log

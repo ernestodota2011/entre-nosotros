@@ -1,0 +1,15 @@
+services:
+  entre-nosotros:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      EVENT_ENCRYPTION_KEY: ${EVENT_ENCRYPTION_KEY:?Define EVENT_ENCRYPTION_KEY en .env}
+      OWNER_KEY: ${OWNER_KEY:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+    volumes:
+      - entre-nosotros-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  entre-nosotros-data:
