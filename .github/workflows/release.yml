@@ -69,6 +69,42 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Configure Apple signing
+        if: matrix.name == 'macos'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$APPLE_CERTIFICATE" ]; then
+            {
+              echo 'APPLE_CERTIFICATE<<__APPLE_CERT__'
+              echo "$APPLE_CERTIFICATE"
+              echo '__APPLE_CERT__'
+              echo 'APPLE_CERTIFICATE_PASSWORD<<__APPLE_CERT_PASS__'
+              echo "$APPLE_CERTIFICATE_PASSWORD"
+              echo '__APPLE_CERT_PASS__'
+              echo 'APPLE_SIGNING_IDENTITY<<__APPLE_IDENTITY__'
+              echo "$APPLE_SIGNING_IDENTITY"
+              echo '__APPLE_IDENTITY__'
+              echo 'APPLE_ID<<__APPLE_ID__'
+              echo "$APPLE_ID"
+              echo '__APPLE_ID__'
+              echo 'APPLE_PASSWORD<<__APPLE_PASSWORD__'
+              echo "$APPLE_PASSWORD"
+              echo '__APPLE_PASSWORD__'
+              echo 'APPLE_TEAM_ID<<__APPLE_TEAM_ID__'
+              echo "$APPLE_TEAM_ID"
+              echo '__APPLE_TEAM_ID__'
+            } >> "$GITHUB_ENV"
+            echo "Apple signing secrets detected; the macOS bundle will be signed and notarized."
+          else
+            echo "No Apple signing secrets configured; building an unsigned DMG."
+          fi
+
       - name: Build desktop bundle
         run: bun run --cwd apps/desktop tauri build ${{ matrix.args }}
 
