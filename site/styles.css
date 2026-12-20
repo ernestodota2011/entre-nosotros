@@ -702,13 +702,13 @@ h2 {
 .shot.desktop .shot-frame img {
   aspect-ratio: 1440 / 960;
 }
-.shot.phone .shot-frame {
+.shot.mobile .shot-frame {
   border-radius: 30px;
   padding: 7px;
   background: #102c20;
   border: 1px solid rgba(0, 0, 0, 0.4);
 }
-.shot.phone .shot-frame img {
+.shot.mobile .shot-frame img {
   border-radius: 23px;
   aspect-ratio: 390 / 844;
 }
