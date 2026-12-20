@@ -79,7 +79,7 @@ Variables que reconoce Tauri para firmar y notarizar el DMG:
 | `APPLE_PASSWORD` | Contraseña específica de app para notarización |
 | `APPLE_TEAM_ID` | Team ID de 10 caracteres |
 
-Añádelos como secretos en GitHub y pásalos como `env` al paso de build de macOS. Tauri importará el certificado en un llavero temporal y notarizará el DMG automáticamente. Sin ellos, el DMG se genera sin firma y Gatekeeper muestra una advertencia.
+Añádelos como secretos en GitHub. El job `desktop (macos)` de `.github/workflows/release.yml` ya los detecta: si `APPLE_CERTIFICATE` está presente, los exporta al entorno del build; Tauri importa el certificado en un llavero temporal y notariza el DMG automáticamente. Sin ellos, el DMG se genera sin firma y Gatekeeper muestra una advertencia.
 
 Comprobación local del DMG firmado:
 

@@ -141,7 +141,7 @@ bun run --cwd apps/desktop tauri ios build --export-method app-store-connect --t
 
 El `.ipa` queda en `apps/desktop/src-tauri/gen/apple/build/`. Súbelo con **Transporter**, Xcode Organizer o `xcrun altool`/`notarytool` según el flujo de Apple. Luego crea la versión en App Store Connect, asígnala a TestFlight y envía a revisión.
 
-En GitHub Actions, añade los secretos `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` y `APPLE_TEAM_ID` y pasa esos valores como variables de entorno al paso de build de `ios` (o a un job `ios-release`). Sin ellos, el job actual solo genera el simulador sin firma.
+En GitHub Actions, añade los secretos `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` y `APPLE_TEAM_ID`. El job de macOS ya los usa automáticamente para firmar y notarizar el DMG; el job `ios` actual solo genera el simulador sin firma, así que para un IPA firmado añade un job `ios-release` que ejecute `tauri ios build --export-method app-store-connect` con esas mismas variables de entorno.
 
 ### App Store Connect: ficha y privacidad
 
