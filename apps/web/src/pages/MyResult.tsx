@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ApiError, api, viewUrl, type MeView } from "../api.ts";
-import { publicLink } from "../config.ts";
+import { openExternal, publicLink } from "../config.ts";
 import {
   CopyField,
   DeviceAccesses,
@@ -160,7 +160,7 @@ export function MyResult({ route }: { route: Extract<Route, { kind: "me" }> }) {
         <button
           type="button"
           className="button button-secondary"
-          onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(link)}`, "_blank", "noopener,noreferrer")}
+          onClick={() => void openExternal(`https://wa.me/?text=${encodeURIComponent(link)}`)}
         >
           Enviar a mi WhatsApp
         </button>

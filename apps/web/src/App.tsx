@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { isTauri, serverLabel } from "./config.ts";
+import { hasSavedServerUrl, isAndroid, isTauri, serverLabel } from "./config.ts";
 import { Admin } from "./pages/Admin.tsx";
 import { Family } from "./pages/Family.tsx";
 import { Home } from "./pages/Home.tsx";
@@ -11,6 +11,7 @@ export function App() {
   const [route, setRoute] = useState<Route>({ kind: "home" });
   const settingsDialog = useRef<HTMLDialogElement>(null);
   const desktop = isTauri();
+  const android = isAndroid();
 
   useEffect(() => {
     const update = () => setRoute(parseRoute());
@@ -18,6 +19,10 @@ export function App() {
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
+
+  useEffect(() => {
+    if (desktop && android && !hasSavedServerUrl()) settingsDialog.current?.showModal();
+  }, [desktop, android]);
 
   return (
     <main className="site-shell">
@@ -30,7 +35,7 @@ export function App() {
             onClick={() => settingsDialog.current?.showModal()}
             title="Cambiar la dirección del servidor"
           >
-            Servidor: {serverLabel()}
+            {serverLabel()}
           </button>
         ) : (
           <span className="header-note">Privado y familiar</span>

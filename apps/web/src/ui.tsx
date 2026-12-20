@@ -2,7 +2,7 @@ import type { FormEvent, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { hash } from "@entre-nosotros/core";
 import { forgetAccess, readAccesses, saveAccess, type DeviceAccess } from "@entre-nosotros/core";
-import { getServerUrl, normalizeServerUrl, saveServerUrl } from "./config.ts";
+import { getServerUrl, isAndroid, normalizeServerUrl, saveServerUrl } from "./config.ts";
 
 export type Route =
   | { kind: "home" }
@@ -321,6 +321,7 @@ export function ServerSettings({ onClose }: { onClose: () => void }) {
   const [url, setUrl] = useState(getServerUrl());
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const android = isAndroid();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -351,11 +352,12 @@ export function ServerSettings({ onClose }: { onClose: () => void }) {
 
   return (
     <form className="dialog-content" onSubmit={(event) => void submit(event)} noValidate>
-      <p className="eyebrow">Aplicación de escritorio</p>
+      <p className="eyebrow">{android ? "Aplicación para Android" : "Aplicación de escritorio"}</p>
       <h1 id="server-settings-title">Dirección del servidor</h1>
       <p>
-        La aplicación se conecta al servidor de Entre Nosotros donde viven los eventos. Usa la dirección pública
-        del servidor o una dirección local si lo ejecutas en este equipo.
+        {android
+          ? "La aplicación se conecta al servidor de Entre Nosotros donde viven los eventos. Escribe la dirección pública HTTPS del servidor. Para pruebas locales en la red usa la compilación de depuración."
+          : "La aplicación se conecta al servidor de Entre Nosotros donde viven los eventos. Usa la dirección pública del servidor o una dirección local si lo ejecutas en este equipo."}
       </p>
       <label htmlFor="server-url">URL del servidor</label>
       <input

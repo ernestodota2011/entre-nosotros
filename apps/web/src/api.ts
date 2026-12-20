@@ -41,12 +41,14 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, token = "", init?: RequestInit): Promise<T> {
+  const server = getServerUrl();
+  if (!server) throw new Error("Configura la dirección del servidor antes de continuar.");
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 12_000);
   let response: Response;
   let body: T & { error?: string };
   try {
-    response = await fetch(`${getServerUrl()}${path}`, {
+    response = await fetch(`${server}${path}`, {
       ...init,
       cache: "no-store",
       signal: controller.signal,

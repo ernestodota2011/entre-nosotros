@@ -63,9 +63,13 @@ export function Home() {
       .then((config) => {
         if (current) setOwnerKeyRequired(Boolean(config.ownerKeyRequired));
       })
-      .catch(() => {
+      .catch((caught) => {
         if (current) {
-          setConfigError("No pudimos consultar la configuración del servidor. Puedes intentar crear el intercambio.");
+          setConfigError(
+            caught instanceof Error && caught.message
+              ? caught.message
+              : "No pudimos consultar la configuración del servidor. Puedes intentar crear el intercambio.",
+          );
         }
       });
     return () => {

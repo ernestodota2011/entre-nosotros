@@ -5,6 +5,10 @@ export function isTauri(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 }
 
+export function isAndroid(): boolean {
+  return typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+}
+
 export function normalizeServerUrl(value: string): string | null {
   try {
     const url = new URL(value.trim());
@@ -15,17 +19,24 @@ export function normalizeServerUrl(value: string): string | null {
   }
 }
 
+function savedServerUrl(): string | null {
+  try {
+    const saved = localStorage.getItem(SERVER_KEY);
+    return saved ? normalizeServerUrl(saved) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function hasSavedServerUrl(): boolean {
+  if (typeof window === "undefined") return false;
+  return savedServerUrl() !== null;
+}
+
 export function getServerUrl(): string {
   if (typeof window === "undefined") return "";
   if (!isTauri()) return window.location.origin;
-  try {
-    const saved = localStorage.getItem(SERVER_KEY);
-    const normalized = saved ? normalizeServerUrl(saved) : null;
-    if (normalized) return normalized;
-  } catch {
-    return DEFAULT_DESKTOP_SERVER;
-  }
-  return DEFAULT_DESKTOP_SERVER;
+  return savedServerUrl() ?? (isAndroid() ? "" : DEFAULT_DESKTOP_SERVER);
 }
 
 export function saveServerUrl(value: string): boolean {
@@ -44,9 +55,20 @@ export function publicLink(fragment: string): string {
 }
 
 export function serverLabel(): string {
+  const server = getServerUrl();
+  if (!server) return "Configurar servidor";
   try {
-    return new URL(getServerUrl()).host;
+    return new URL(server).host;
   } catch {
-    return getServerUrl();
+    return server;
   }
+}
+
+export async function openExternal(url: string): Promise<void> {
+  if (isTauri()) {
+    const { openUrl } = await import("@tauri-apps/plugin-opener");
+    await openUrl(url);
+    return;
+  }
+  window.open(url, "_blank", "noopener,noreferrer");
 }

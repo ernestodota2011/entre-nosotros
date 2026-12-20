@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Capacidad principal de la ventana de Entre Nosotros",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "opener:default"]
 }

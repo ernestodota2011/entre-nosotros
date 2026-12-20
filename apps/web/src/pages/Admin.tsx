@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, actionUrl, api, viewUrl, type AdminView, type EventSummary } from "../api.ts";
-import { publicLink } from "../config.ts";
+import { openExternal, publicLink } from "../config.ts";
 import {
   CopyField,
   ErrorCard,
@@ -121,9 +121,7 @@ export function Admin({ route }: { route: Extract<Route, { kind: "admin" }> }) {
             <button
               className="button"
               type="button"
-              onClick={() =>
-                window.open("https://wa.me/?text=" + encodeURIComponent(familyMessage), "_blank", "noopener,noreferrer")
-              }
+              onClick={() => void openExternal("https://wa.me/?text=" + encodeURIComponent(familyMessage))}
             >
               Compartir por WhatsApp
             </button>
