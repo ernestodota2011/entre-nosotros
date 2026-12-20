@@ -137,7 +137,7 @@ En CI se importa el certificado en el almacén de Windows y se configura `certif
 
 - Los paquetes `.deb` y `.rpm` pueden firmarse con GPG si publicas un repositorio propio.
 - AppImage admite firma incrustada (`--sign` con `appimagetool`).
-- Publica siempre checksums SHA-256 junto a los binarios; puedes generarlos con `sha256sum *.AppImage *.deb *.rpm`. Añade el archivo al release.
+- El job `publish` del workflow genera `SHA256SUMS.txt` con todos los binarios del release; verifica con `sha256sum -c SHA256SUMS.txt`. Si publicas a mano, genéralos con `sha256sum *`.
 
 ## Buenas prácticas
 

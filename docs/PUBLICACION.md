@@ -109,7 +109,7 @@ Notas por plataforma:
    - Linux: `chmod +x` al AppImage; prueba también el `.deb`.
    - macOS: abre el DMG; si no está firmado, clic derecho → Abrir.
    - Android: instala el APK y configura la URL HTTPS en el primer inicio.
-3. Comprueba que la versión mostrada y el tamaño de los archivos sean correctos.
+3. Comprueba que la versión mostrada y el tamaño de los archivos sean correctos. El job `publish` genera automáticamente `SHA256SUMS.txt`; puedes verificar un archivo con `sha256sum -c SHA256SUMS.txt`.
 4. Pulsa **Publish release**. El borrador es privado hasta este paso.
 
 Para builds manuales sin release:
