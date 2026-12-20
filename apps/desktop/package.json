@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "tauri": "tauri",
     "dev": "tauri dev",
     "dev:web": "bun run --cwd ../web dev",
     "build:web": "bun run --cwd ../web build",

@@ -12,7 +12,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.13
@@ -26,6 +26,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: apps/desktop
+          tauriScript: bun run tauri
           tagName: ${{ github.ref_name }}
           releaseName: "Entre Nosotros ${{ github.ref_name }}"
           releaseBody: "Instalador para Windows de Entre Nosotros. La aplicación de escritorio se conecta al servidor configurado en Ajustes."
